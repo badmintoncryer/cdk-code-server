@@ -1,10 +1,16 @@
-import { awscdk } from 'projen';
+import { awscdk, github, javascript } from 'projen';
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'Kazuho CryerShinozuka',
   authorAddress: 'malaysia.cryer@gmail.com',
   cdkVersion: '2.168.0',
   defaultReleaseBranch: 'main',
-  jsiiVersion: '~5.8.0',
+  packageManager: javascript.NodePackageManager.YARN_CLASSIC,
+  githubOptions: {
+    pullRequestLintOptions: {
+      trigger: github.PullRequestLintTrigger.PULL_REQUEST,
+    },
+  },
+  jsiiVersion: '~6.0.0',
   majorVersion: 1,
   name: 'cdk-code-server',
   projenrcTs: true,
@@ -24,7 +30,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   releaseToNpm: true,
   packageName: 'cdk-code-server',
   npmTrustedPublishing: true,
-  workflowNodeVersion: '24',
+  workflowNodeVersion: '26',
   publishToPypi: {
     distName: 'cdk-code-server',
     module: 'cdk_code_server',
