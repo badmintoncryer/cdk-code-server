@@ -4,6 +4,8 @@
 
 ### CodeServer <a name="CodeServer" id="cdk-code-server.CodeServer"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A CodeServer Construct.
 
 #### Initializers <a name="Initializers" id="cdk-code-server.CodeServer.Initializer"></a>
